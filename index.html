@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's Day Special 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ffb6c1;
+      --pink-dark: #ff85a2;
+      --red: #e63946;
+      --red-soft: #ff6b6b;
+      --accent: #d94a5a;
+      --white: #fefcfb;
+      --pastel-rose: #ffe4ec;
+      --ink: #2d2226;
+      --ink-soft: #5a4850;
+      --slate: #6b7280;
+      --slate-soft: #9ca3af;
+      --shadow: rgba(230, 57, 70, 0.2);
+      --shadow-glow: rgba(217, 74, 90, 0.45);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', -apple-system, sans-serif;
+      padding: 1.25rem;
+      overflow-x: hidden;
+      position: relative;
+      background: linear-gradient(160deg, #fff0f3 0%, var(--pastel-rose) 25%, #ffdde4 50%, var(--pink) 75%, #ffd1dc 100%);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 100% 60% at 20% 10%, rgba(255, 182, 193, 0.5) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 50% at 85% 20%, rgba(255, 192, 203, 0.4) 0%, transparent 45%),
+        radial-gradient(ellipse 70% 45% at 10% 85%, rgba(255, 218, 224, 0.45) 0%, transparent 45%),
+        radial-gradient(ellipse 60% 40% at 90% 90%, rgba(255, 182, 193, 0.35) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 50% 50%, rgba(255, 182, 193, 0.15) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ----- Background hearts (on load) ----- */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      bottom: -10%;
+      opacity: 0;
+      animation: bgHeartFloat 14s ease-in-out infinite;
+      filter: drop-shadow(0 1px 2px rgba(255, 182, 193, 0.3));
+    }
+
+    .bg-heart:nth-child(1)  { left: 8%;  animation-delay: 0s;    }
+    .bg-heart:nth-child(2)  { left: 18%; animation-delay: 1.2s; }
+    .bg-heart:nth-child(3)  { left: 28%; animation-delay: 2.4s; }
+    .bg-heart:nth-child(4)  { left: 42%; animation-delay: 0.6s; }
+    .bg-heart:nth-child(5)  { left: 55%; animation-delay: 1.8s; }
+    .bg-heart:nth-child(6)  { left: 68%; animation-delay: 3s;   }
+    .bg-heart:nth-child(7)  { left: 78%; animation-delay: 0.3s; }
+    .bg-heart:nth-child(8)  { left: 88%; animation-delay: 2.1s; }
+    .bg-heart:nth-child(9)  { left: 14%; animation-delay: 2.8s; }
+    .bg-heart:nth-child(10) { left: 52%; animation-delay: 1.5s; }
+    .bg-heart:nth-child(11) { left: 36%; animation-delay: 0.9s; }
+    .bg-heart:nth-child(12) { left: 72%; animation-delay: 2.6s; }
+
+    @keyframes bgHeartFloat {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.6);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.45;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ----- Card ----- */
+    .card-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.75rem 2.25rem;
+      text-align: center;
+      position: relative;
+      overflow: visible;
+      border: 1px solid rgba(255, 182, 193, 0.4);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+        0 24px 48px var(--shadow),
+        0 12px 24px rgba(196, 92, 106, 0.15);
+      animation: cardEnter 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      opacity: 0;
+      transform: scale(0.92) translateY(14px);
+    }
+
+    @keyframes cardEnter {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 52%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--red-soft) 18%, var(--pink-dark) 50%, var(--red-soft) 82%, transparent);
+      border-radius: var(--radius) var(--radius) 0 0;
+      opacity: 0.9;
+    }
+
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4.2vw, 1.85rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .headline .heart-emoji {
+      display: inline-block;
+      vertical-align: middle;
+      animation: heartPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .message {
+      font-size: clamp(1.08rem, 2.9vw, 1.22rem);
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 2rem;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+    }
+
+    /* ----- Buttons container ----- */
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+      min-height: 140px;
+      width: 100%;
+      position: relative;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.82rem 1.6rem;
+      font-size: 1.06rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(145deg, #ff5c73 0%, var(--accent) 50%, var(--red) 100%);
+      color: #fff;
+      box-shadow:
+        0 4px 18px var(--shadow-glow),
+        0 2px 8px rgba(230, 57, 70, 0.35);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 8px 28px var(--shadow-glow),
+        0 4px 12px rgba(230, 57, 70, 0.4);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.98);
+    }
+
+    .btn-no {
+      background: linear-gradient(145deg, var(--slate-soft) 0%, var(--slate) 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(107, 114, 128, 0.25), 0 2px 6px rgba(0,0,0,0.06);
+      transition: left 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                  top 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-no.btn-no-floating {
+      position: absolute;
+    }
+
+    .btn-no:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(107, 114, 128, 0.3);
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      max-width: 320px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255, 182, 193, 0.12) 0%, transparent 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 182, 193, 0.25);
+    }
+
+    .success-message.visible {
+      display: block;
+    }
+
+    .success-message .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 1.88rem);
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+      line-height: 1.3;
+      animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      opacity: 0;
+      transform: scale(0.88) translateY(12px);
+    }
+
+    .success-message .success-text {
+      font-size: clamp(1rem, 2.8vw, 1.12rem);
+      color: var(--ink-soft);
+      line-height: 1.62;
+      margin-bottom: 1.1rem;
+      animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s forwards;
+      opacity: 0;
+      transform: scale(0.92) translateY(10px);
+    }
+
+    .success-message .success-signoff {
+      font-size: clamp(1.08rem, 2.9vw, 1.2rem);
+      font-weight: 600;
+      color: var(--red-soft);
+      animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards;
+      opacity: 0;
+      transform: scale(0.92) translateY(8px);
+    }
+
+    .success-message .success-hearts {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 1.55rem;
+      letter-spacing: 0.22em;
+      animation: successPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.38s forwards;
+      opacity: 0;
+      transform: scale(0.82);
+    }
+
+    @keyframes successPop {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .card.answered .headline,
+    .card.answered .message,
+    .card.answered .buttons {
+      display: none;
+    }
+
+    /* ----- Hearts / confetti ----- */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      animation: floatUp 2.6s ease-out forwards;
+      opacity: 0.92;
+      filter: drop-shadow(0 2px 4px rgba(217, 74, 90, 0.2));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-wrapper">
+    <div class="card" id="card">
+      <h1 class="headline">Valentine's Day Special <span class="heart-emoji" aria-hidden="true">💖</span></h1>
+      <p class="message">Will you be my Valentine?</p>
+
+      <div class="buttons" id="buttons">
+        <button type="button" class="btn btn-yes" id="btnYes">YES ❤️</button>
+        <button type="button" class="btn btn-no" id="btnNo">NO 🤍</button>
+      </div>
+
+      <div class="success-message" id="successMsg">
+        <span class="success-title">You said yes! 💕</span>
+        <p class="success-text">Thank you for making me the happiest. I can’t wait to celebrate Valentine’s with you.</p>
+        <span class="success-signoff">You mean the world to me.</span>
+        <span class="success-hearts" aria-hidden="true">❤️ 💖 💕</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-hearts" aria-hidden="true">
+    <span class="bg-heart">❤️</span>
+    <span class="bg-heart">💕</span>
+    <span class="bg-heart">💖</span>
+    <span class="bg-heart">💗</span>
+    <span class="bg-heart">💓</span>
+    <span class="bg-heart">💝</span>
+    <span class="bg-heart">❤️</span>
+    <span class="bg-heart">💕</span>
+    <span class="bg-heart">💖</span>
+    <span class="bg-heart">💗</span>
+    <span class="bg-heart">💓</span>
+    <span class="bg-heart">💝</span>
+  </div>
+
+  <div class="hearts-container" id="heartsContainer" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const card = document.getElementById('card');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const successMsg = document.getElementById('successMsg');
+      const buttonsEl = document.getElementById('buttons');
+      const heartsContainer = document.getElementById('heartsContainer');
+
+      // ----- YES: show success + hearts -----
+      btnYes.addEventListener('click', function () {
+        card.classList.add('answered');
+        successMsg.classList.add('visible');
+        spawnHearts();
+      });
+
+      function spawnHearts() {
+        const symbols = ['❤️', '💕', '💖', '💗', '💓'];
+        const count = 20;
+        for (let i = 0; i < count; i++) {
+          setTimeout(function () {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+            heart.style.animationDelay = Math.random() * 0.5 + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(function () { heart.remove(); }, 3000);
+          }, i * 80);
+        }
+      }
+
+      // ----- NO: equal alignment by default; on hover, float and move (top → bottom → left → right → repeat) -----
+      const padding = 8;
+      var positionCycle = 0; // 0=top, 1=bottom, 2=left, 3=right
+      var isNoFloating = false;
+
+      function moveNoButtonToPosition(position) {
+        if (position === 'center') return;
+        const box = buttonsEl;
+        const boxW = box.offsetWidth;
+        const boxH = box.offsetHeight;
+        const btnW = btnNo.offsetWidth;
+        const btnH = btnNo.offsetHeight;
+        let x, y;
+        switch (position) {
+          case 0: // Top
+            x = (boxW - btnW) / 2;
+            y = padding;
+            break;
+          case 1: // Bottom
+            x = (boxW - btnW) / 2;
+            y = boxH - btnH - padding;
+            break;
+          case 2: // Left
+            x = padding;
+            y = (boxH - btnH) / 2;
+            break;
+          case 3: // Right
+            x = boxW - btnW - padding;
+            y = (boxH - btnH) / 2;
+            break;
+          default:
+            return;
+        }
+        btnNo.style.left = x + 'px';
+        btnNo.style.top = y + 'px';
+      }
+
+      function moveNoButton() {
+        if (!isNoFloating) {
+          isNoFloating = true;
+          btnNo.classList.add('btn-no-floating');
+        }
+        moveNoButtonToPosition(positionCycle);
+        positionCycle = (positionCycle + 1) % 4;
+      }
+
+      function initNoPosition() {
+        // On load: NO stays in flow so both buttons are side-by-side with equal gap (no overlap)
+        isNoFloating = false;
+        btnNo.classList.remove('btn-no-floating');
+        btnNo.style.left = '';
+        btnNo.style.top = '';
+        positionCycle = 0;
+      }
+      initNoPosition();
+
+      // NO button: explicit hover handler - shift immediately on hover
+      btnNo.addEventListener('mouseenter', function () {
+        if (!successMsg.classList.contains('visible')) {
+          moveNoButton();
+        }
+      });
+
+      // Also handle mouseover for additional sensitivity
+      btnNo.addEventListener('mouseover', function () {
+        if (!successMsg.classList.contains('visible')) {
+          moveNoButton();
+        }
+      });
+
+      // Responsive: recompute NO position when window resizes (only when floating)
+      window.addEventListener('resize', function () {
+        if (successMsg.classList.contains('visible')) return;
+        if (isNoFloating) {
+          var currentPos = (positionCycle + 3) % 4;
+          moveNoButtonToPosition(currentPos);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
