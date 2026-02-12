@@ -420,83 +420,131 @@
         }
       }
 
-      // ----- NO: equal alignment by default; on hover, float and move (top → bottom → left → right → repeat) -----
+      // ----- NO: shift to top/bottom/left/right on hover or click; never overlap YES; move away from cursor -----
       const padding = 8;
-      var positionCycle = 0; // 0=top, 1=bottom, 2=left, 3=right
+      const noYesGap = 12;
       var isNoFloating = false;
+      var lastPosition = -1;
 
-      function moveNoButtonToPosition(position) {
-        if (position === 'center') return;
-        const box = buttonsEl;
-        const boxW = box.offsetWidth;
-        const boxH = box.offsetHeight;
-        const btnW = btnNo.offsetWidth;
-        const btnH = btnNo.offsetHeight;
-        let x, y;
-        switch (position) {
-          case 0: // Top
-            x = (boxW - btnW) / 2;
-            y = padding;
-            break;
-          case 1: // Bottom
-            x = (boxW - btnW) / 2;
-            y = boxH - btnH - padding;
-            break;
-          case 2: // Left
-            x = padding;
-            y = (boxH - btnH) / 2;
-            break;
-          case 3: // Right
-            x = boxW - btnW - padding;
-            y = (boxH - btnH) / 2;
-            break;
-          default:
-            return;
-        }
-        btnNo.style.left = x + 'px';
-        btnNo.style.top = y + 'px';
+      function getYesRectInBox() {
+        var boxRect = buttonsEl.getBoundingClientRect();
+        var yesRect = btnYes.getBoundingClientRect();
+        return {
+          left: yesRect.left - boxRect.left,
+          top: yesRect.top - boxRect.top,
+          width: yesRect.width,
+          height: yesRect.height
+        };
       }
 
-      function moveNoButton() {
+      function overlapsYes(noX, noY, noW, noH, yesR) {
+        var noRight = noX + noW;
+        var noBottom = noY + noH;
+        var yesRight = yesR.left + yesR.width;
+        var yesBottom = yesR.top + yesR.height;
+        return !(noRight + noYesGap <= yesR.left ||
+                 yesRight + noYesGap <= noX ||
+                 noBottom + noYesGap <= yesR.top ||
+                 yesBottom + noYesGap <= noY);
+      }
+
+      function getPositionCoords(position) {
+        var box = buttonsEl;
+        var boxW = box.offsetWidth;
+        var boxH = box.offsetHeight;
+        var btnW = btnNo.offsetWidth;
+        var btnH = btnNo.offsetHeight;
+        var x, y;
+        switch (position) {
+          case 0: x = padding; y = padding; break;                    /* top-left */
+          case 1: x = boxW - btnW - padding; y = padding; break;        /* top-right */
+          case 2: x = padding; y = boxH - btnH - padding; break;        /* bottom-left */
+          case 3: x = boxW - btnW - padding; y = boxH - btnH - padding; break; /* bottom-right */
+          case 4: x = padding; y = (boxH - btnH) / 2; break;           /* left */
+          case 5: x = boxW - btnW - padding; y = (boxH - btnH) / 2; break;   /* right */
+          default: return null;
+        }
+        return { x: x, y: y };
+      }
+
+      function moveNoButtonToPosition(position) {
+        var coords = getPositionCoords(position);
+        if (!coords) return;
+        btnNo.style.left = coords.x + 'px';
+        btnNo.style.top = coords.y + 'px';
+      }
+
+      function moveNoButton(ev) {
+        if (successMsg.classList.contains('visible')) return;
+        var box = buttonsEl;
+        var boxRect = box.getBoundingClientRect();
+        var boxW = box.offsetWidth;
+        var boxH = box.offsetHeight;
+        var btnW = btnNo.offsetWidth;
+        var btnH = btnNo.offsetHeight;
+        var yesR = getYesRectInBox();
+
         if (!isNoFloating) {
           isNoFloating = true;
           btnNo.classList.add('btn-no-floating');
         }
-        moveNoButtonToPosition(positionCycle);
-        positionCycle = (positionCycle + 1) % 4;
+
+        var mouseX = (ev && ev.clientX != null) ? ev.clientX - boxRect.left : boxW / 2;
+        var mouseY = (ev && ev.clientY != null) ? ev.clientY - boxRect.top : boxH / 2;
+
+        var validPositions = [];
+        for (var p = 0; p < 6; p++) {
+          var c = getPositionCoords(p);
+          if (c && !overlapsYes(c.x, c.y, btnW, btnH, yesR)) validPositions.push(p);
+        }
+
+        if (validPositions.length === 0) {
+          moveNoButtonToPosition(lastPosition >= 0 ? lastPosition : 0);
+          return;
+        }
+
+        var bestPos = validPositions[0];
+        var bestDist = -1;
+        for (var i = 0; i < validPositions.length; i++) {
+          var pos = validPositions[i];
+          var coords = getPositionCoords(pos);
+          var centerX = coords.x + btnW / 2;
+          var centerY = coords.y + btnH / 2;
+          var dist = (mouseX - centerX) * (mouseX - centerX) + (mouseY - centerY) * (mouseY - centerY);
+          if (dist > bestDist) {
+            bestDist = dist;
+            bestPos = pos;
+          }
+        }
+        lastPosition = bestPos;
+        moveNoButtonToPosition(bestPos);
       }
 
       function initNoPosition() {
-        // On load: NO stays in flow so both buttons are side-by-side with equal gap (no overlap)
         isNoFloating = false;
         btnNo.classList.remove('btn-no-floating');
         btnNo.style.left = '';
         btnNo.style.top = '';
-        positionCycle = 0;
+        lastPosition = -1;
       }
       initNoPosition();
 
-      // NO button: explicit hover handler - shift immediately on hover
-      btnNo.addEventListener('mouseenter', function () {
+      btnNo.addEventListener('mouseenter', function (e) {
+        if (!successMsg.classList.contains('visible')) moveNoButton(e);
+      });
+      btnNo.addEventListener('mouseover', function (e) {
+        if (!successMsg.classList.contains('visible')) moveNoButton(e);
+      });
+      btnNo.addEventListener('click', function (e) {
         if (!successMsg.classList.contains('visible')) {
-          moveNoButton();
+          e.preventDefault();
+          moveNoButton(e);
         }
       });
 
-      // Also handle mouseover for additional sensitivity
-      btnNo.addEventListener('mouseover', function () {
-        if (!successMsg.classList.contains('visible')) {
-          moveNoButton();
-        }
-      });
-
-      // Responsive: recompute NO position when window resizes (only when floating)
       window.addEventListener('resize', function () {
         if (successMsg.classList.contains('visible')) return;
-        if (isNoFloating) {
-          var currentPos = (positionCycle + 3) % 4;
-          moveNoButtonToPosition(currentPos);
-        }
+        if (isNoFloating && lastPosition >= 0) moveNoButtonToPosition(lastPosition);
       });
     })();
   </script>
